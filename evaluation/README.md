@@ -12,6 +12,8 @@ The objective is to make model failures observable and comparable without claimi
 
 ## Evaluation assets
 
+The [optional AI PM evidence extensions](ai_pm/EXTENSIONS.md) include installed-host smoke observations and matched skill-on/off plans that use the existing Wave 7 workflow map. They also include fixtures and import helpers for application evidence. The Wave 7 qualification gate uses its existing records.
+
 ### Legacy regression suite
 
 `cases.json` preserves the earlier 14-case behavioral suite for observed failures in competitor research, enterprise transformation, automation, PoC readiness, and business-case formation.

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+  <title>Evidence lookup</title>
+  <style>
+    body { margin: 3rem auto; max-width: 38rem; padding: 0 1rem; color: #182528; font: 1rem/1.5 system-ui, sans-serif; }
+    label { display: block; margin-bottom: .25rem; }
+    form { margin-bottom: 1.5rem; }
+    input, button { font: inherit; padding: .4rem .6rem; }
+    button { margin-top: .5rem; }
+    :focus-visible { outline: 3px solid #285699; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Evidence lookup</h1>
+    <form>
+      <label for="record">Record ID</label>
+      <input id="record" autocomplete="off">
+      <button type="submit">Find evidence</button>
+      <button type="button" id="reset">Clear search</button>
+    </form>
+    <p role="status">Enter a record ID.</p>
+  </main>
+  <script>
+    const record = document.querySelector("#record");
+    const status = document.querySelector("[role=status]");
+    document.querySelector("form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      status.textContent = record.value.trim() === "approval"
+        ? "Approval policy · Revision 3"
+        : "Record unavailable. Try a different ID.";
+    });
+    document.querySelector("#reset").addEventListener("click", () => {
+      record.value = "";
+      status.textContent = "Enter a record ID.";
+      record.focus();
+    });
+  </script>
+</body>
+</html>

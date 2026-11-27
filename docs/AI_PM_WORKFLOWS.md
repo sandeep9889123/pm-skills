@@ -31,6 +31,10 @@ python3 evaluation/ai_pm/task_metrics.py task-records.jsonl --provenance synthet
 
 For authentic reviewed labels use the appropriate provenance and held-out attestation only when true. Label CSV requires case_id, group_id, split, human_label and judge_label. Task JSONL requires task_id, success (boolean), cost, currency, cost_basis (complete/partial) and end-to-end duration_ms. Include all attempts/retries/review in nonoverlapping task totals. Retain the authoritative source and price/version outside the arithmetic report as part of the evidence manifest.
 
+## Optional evidence extensions
+
+The [local evidence extensions](../evaluation/ai_pm/EXTENSIONS.md) cover installed-host smoke observations, paired skill comparisons, an extractive RAG fixture, Promptfoo parity, trace cost import, feedback lineage, discovery scoring, and prototype interaction evidence. Use the generated records with the corresponding skill or workflow.
+
 ## Maintenance and evidence
 
 Keep the [source ledger](../pm-prototype-os/skills/prototype-evaluation/references/source-ledger.md), source versions and known gaps attached to procedures. Revalidate when models, tools, corpora, rubrics or permission boundaries change. See [update instructions](UPDATING.md) for current-repository versus installed-copy behavior. Validation outcomes are recorded in evaluation/ai_pm/VALIDATION.md; read their scope before interpreting a score.

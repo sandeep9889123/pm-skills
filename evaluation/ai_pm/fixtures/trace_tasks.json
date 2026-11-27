@@ -1,0 +1,119 @@
+{
+  "resourceSpans": [
+    {
+      "scopeSpans": [
+        {
+          "spans": [
+            {
+              "traceId": "00000000000000000000000000000001",
+              "spanId": "0000000000000001",
+              "startTimeUnixNano": "1000000000",
+              "endTimeUnixNano": "1200000000",
+              "attributes": [
+                {
+                  "key": "pm.task.id",
+                  "value": {
+                    "stringValue": "fixture-task-1"
+                  }
+                },
+                {
+                  "key": "pm.task.root",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "pm.task.success",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "pm.cost.currency",
+                  "value": {
+                    "stringValue": "INR"
+                  }
+                },
+                {
+                  "key": "pm.cost.complete",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "pm.spans.expected",
+                  "value": {
+                    "intValue": "4"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "00000000000000000000000000000001",
+              "spanId": "0000000000000002",
+              "parentSpanId": "0000000000000001",
+              "startTimeUnixNano": "1010000000",
+              "endTimeUnixNano": "1050000000",
+              "attributes": [
+                {
+                  "key": "pm.cost.expected",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "pm.cost.amount",
+                  "value": {
+                    "stringValue": "0.10"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "00000000000000000000000000000001",
+              "spanId": "0000000000000003",
+              "parentSpanId": "0000000000000001",
+              "startTimeUnixNano": "1060000000",
+              "endTimeUnixNano": "1140000000",
+              "attributes": [
+                {
+                  "key": "pm.cost.expected",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "pm.cost.amount",
+                  "value": {
+                    "stringValue": "0.20"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "00000000000000000000000000000001",
+              "spanId": "0000000000000004",
+              "parentSpanId": "0000000000000001",
+              "startTimeUnixNano": "1150000000",
+              "endTimeUnixNano": "1190000000",
+              "attributes": [
+                {
+                  "key": "pm.cost.expected",
+                  "value": {
+                    "boolValue": true
+                  }
+                },
+                {
+                  "key": "pm.cost.amount",
+                  "value": {
+                    "stringValue": "0.05"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

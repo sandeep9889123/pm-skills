@@ -1,0 +1,109 @@
+{
+  "as_of": "2026-11-27",
+  "queries": [
+    "Promptfoo core release notes and license",
+    "DeepEval package release history and license"
+  ],
+  "weights": {
+    "relevance": 25,
+    "impact": 20,
+    "evidence": 15,
+    "ease": 15,
+    "maintenance": 10,
+    "portability": 10,
+    "recency": 5
+  },
+  "sources": [
+    {
+      "id": "SRC-P",
+      "url": "https://github.com/promptfoo/promptfoo/releases/tag/0.126.0",
+      "locator": "0.126.0 core version heading",
+      "accessed_on": "2026-11-27"
+    },
+    {
+      "id": "SRC-P-LICENSE",
+      "url": "https://github.com/promptfoo/promptfoo",
+      "locator": "MIT license and core projects",
+      "accessed_on": "2026-11-27"
+    },
+    {
+      "id": "SRC-D",
+      "url": "https://pypi.org/project/deepeval/4.3.6/",
+      "locator": "Published version and license metadata",
+      "accessed_on": "2026-11-27"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CLAIM-P",
+      "candidate_id": "PFOO",
+      "state": "FACT",
+      "claim": "The core repository published a single named release on this date.",
+      "release_channel": "GitHub core release",
+      "event_on": "2026-11-18",
+      "source_ids": [
+        "SRC-P"
+      ]
+    },
+    {
+      "id": "CLAIM-P-LICENSE",
+      "candidate_id": "PFOO",
+      "state": "FACT",
+      "claim": "The maintainer labels the core project MIT.",
+      "source_ids": [
+        "SRC-P-LICENSE"
+      ]
+    },
+    {
+      "id": "CLAIM-D",
+      "candidate_id": "DEEP",
+      "state": "FACT",
+      "claim": "The Python registry records this package version on the stated date.",
+      "release_channel": "PyPI package",
+      "event_on": "2026-11-25",
+      "source_ids": [
+        "SRC-D"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "id": "PFOO",
+      "name": "Promptfoo 0.126.0",
+      "release_channel": "GitHub core release",
+      "release_on": "2026-11-18",
+      "release_claim_id": "CLAIM-P",
+      "license_scope": "MIT core; hosted service terms separate",
+      "eligibility": "review_required",
+      "rating_rationale": "Documented configuration and CI mechanisms, with hypothetical utility.",
+      "ratings": {
+        "relevance": 5,
+        "impact": 5,
+        "evidence": 4,
+        "ease": 4,
+        "maintenance": 5,
+        "portability": 5,
+        "recency": 5
+      }
+    },
+    {
+      "id": "DEEP",
+      "name": "DeepEval 4.3.6",
+      "release_channel": "PyPI package",
+      "release_on": "2026-11-25",
+      "release_claim_id": "CLAIM-D",
+      "license_scope": "Apache-2.0 library; hosted service terms separate",
+      "eligibility": "review_required",
+      "rating_rationale": "Documented Python evaluation features, with hypothetical utility.",
+      "ratings": {
+        "relevance": 5,
+        "impact": 5,
+        "evidence": 4,
+        "ease": 3,
+        "maintenance": 5,
+        "portability": 4,
+        "recency": 5
+      }
+    }
+  ]
+}

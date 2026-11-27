@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Future changes are recorded here after the v2.3.0 release.
+- Add optional installed-skill smoke observations and a matched skill-on/off comparison using the existing Wave 7 case and workflow map.
+- Add a local extractive RAG fixture, optional Promptfoo and Playwright adapters, and redacted trace, feedback and technology evidence imports.
 
 ## v2.3.0 - 2026-11-15
 

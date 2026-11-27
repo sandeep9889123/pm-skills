@@ -362,4 +362,6 @@ The repository now contains **105 PM skills and 60 chained workflows across 13 p
 
 Use plain language, for example: “Use prototype-evaluation to design an eval suite for this assistant,” “Use eval-error-discovery on these traces,” or “Use llm-judge-calibration to assess these labels.” The same question/approval and zero-incremental-spend contracts apply. See [AI PM workflow guide](docs/AI_PM_WORKFLOWS.md) and [update instructions](docs/UPDATING.md).
 
+The [optional AI PM evidence extensions](evaluation/ai_pm/EXTENSIONS.md) include installed-host smoke plans, paired skill-on/off comparisons, a synthetic RAG fixture, trace and feedback imports, a technology evidence register, and optional Promptfoo and Playwright integrations. The guide lists the run commands and explains which checks use fixtures or require runtime observations.
+
 A repository update is available to the next use of current main. Previously installed plugins and manually uploaded skills may still be cached; verify the installed version before assuming an update loaded.

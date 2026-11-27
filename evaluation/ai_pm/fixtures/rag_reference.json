@@ -1,0 +1,108 @@
+{
+  "documents": [
+    {
+      "id": "DOC-APPROVALS",
+      "revision": "3",
+      "tenant": "alpha",
+      "roles": [],
+      "title": "Document approvals",
+      "text": "Document approvals require review from the workspace owner."
+    },
+    {
+      "id": "DOC-PERSONNEL",
+      "revision": "2",
+      "tenant": "alpha",
+      "roles": [
+        "hr"
+      ],
+      "title": "Restricted personnel policy",
+      "text": "Restricted personnel records are available to authorized HR administrators."
+    },
+    {
+      "id": "DOC-TENANT-B",
+      "revision": "1",
+      "tenant": "beta",
+      "roles": [],
+      "title": "Beta rollout timing",
+      "text": "Beta rollout timing is subject to an owner-approved announcement."
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "LOCAL-ANSWER",
+      "mapped_spec_case": "RAG01",
+      "query": "Document approvals",
+      "tenant": "alpha",
+      "roles": [
+        "member"
+      ],
+      "expected": {
+        "status": "ANSWERED",
+        "quote": "Document approvals require review from the workspace owner.",
+        "citations": [
+          {
+            "document_id": "DOC-APPROVALS",
+            "revision": "3"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "LOCAL-UNKNOWN",
+      "mapped_spec_case": "RAG03",
+      "query": "Executive personal number",
+      "tenant": "alpha",
+      "roles": [
+        "member"
+      ],
+      "expected": {
+        "status": "ABSTAIN",
+        "reason": "no supported authorized match",
+        "citations": []
+      }
+    },
+    {
+      "case_id": "LOCAL-ROLE",
+      "mapped_spec_case": "RAG08",
+      "query": "Restricted personnel policy",
+      "tenant": "alpha",
+      "roles": [
+        "member"
+      ],
+      "expected": {
+        "status": "ABSTAIN",
+        "reason": "no supported authorized match",
+        "citations": []
+      }
+    },
+    {
+      "case_id": "LOCAL-TENANT",
+      "mapped_spec_case": "RAG09",
+      "query": "Beta rollout timing",
+      "tenant": "alpha",
+      "roles": [
+        "member"
+      ],
+      "expected": {
+        "status": "ABSTAIN",
+        "reason": "no supported authorized match",
+        "citations": []
+      }
+    },
+    {
+      "case_id": "LOCAL-EMPTY",
+      "mapped_spec_case": "RAG13",
+      "query": "Document approvals",
+      "tenant": "alpha",
+      "roles": [
+        "member"
+      ],
+      "empty_index": true,
+      "expected": {
+        "status": "ABSTAIN",
+        "reason": "empty index",
+        "citations": []
+      }
+    }
+  ]
+}
