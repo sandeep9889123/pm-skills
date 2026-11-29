@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "inventory": {
-    "plugins": 13,
-    "skills": 105,
-    "workflows": 60
+    "plugins": 14,
+    "skills": 141,
+    "workflows": 67
   },
   "tier_policy": {
     "P0": {
@@ -237,6 +237,49 @@
         "prototype-technical-mentor"
       ],
       "P2": []
+    },
+    "pm-strategy-consulting": {
+      "P0": [
+        "benchmark-analyzer",
+        "business-case-builder",
+        "commercial-due-diligence",
+        "competitor-war-gamer",
+        "cost-transformation-planner",
+        "customer-segmenter",
+        "decision-memo-writer",
+        "executive-deck-packager",
+        "expert-call-guide",
+        "fact-base-builder",
+        "initiative-prioritizer",
+        "kpi-architect",
+        "market-entry-strategist",
+        "market-sizer",
+        "operating-model-designer",
+        "operational-diagnostic",
+        "org-design-architect",
+        "pmi-planner",
+        "portfolio-reviewer",
+        "pricing-strategist",
+        "profit-pool-mapper",
+        "pyramid-story-builder",
+        "situation-assessor",
+        "steerco-pack-builder",
+        "strategic-options-grid",
+        "synergy-modeler",
+        "transformation-roadmapper",
+        "value-chain-analyzer"
+      ],
+      "P1": [
+        "change-adoption-planner",
+        "engagement-scoper",
+        "exhibit-designer",
+        "hostile-qa-simulator",
+        "hypothesis-builder",
+        "issue-tree-architect",
+        "problem-framer",
+        "scenario-planner"
+      ],
+      "P2": []
     }
   },
   "workflows": {
@@ -383,6 +426,19 @@
       "P1": [
         "handoff-prototype"
       ],
+      "P2": []
+    },
+    "pm-strategy-consulting": {
+      "P0": [
+        "build-storyline",
+        "deal-diligence",
+        "diagnose-business",
+        "plan-transformation",
+        "prep-steerco",
+        "scope-engagement",
+        "strategy-sprint"
+      ],
+      "P1": [],
       "P2": []
     }
   }

@@ -49,7 +49,7 @@ Ask for the skill by name or use `/pm-prototype-os:evaluate-prototype`. Examples
 
 No sibling plugin, hosted evaluator or Python dependency is required to use these skills. Optional arithmetic helpers live outside the plugin at repository evaluation/ai_pm. If uploading an individual skill, include its references folder; sibling skills are optional. The canonical primary skill remains independently usable, with contained fallback procedures when optional specialist folders are absent.
 
-For an existing installation, follow [update instructions](https://github.com/sandeep9889123/pm-skills/blob/main/docs/UPDATING.md), then verify version 2.3.0 and nine skill folders. New repository text alone does not establish that a cached installed copy changed.
+For an existing installation, follow [update instructions](https://github.com/sandeep9889123/pm-skills/blob/main/docs/UPDATING.md), then verify version 2.4.0 (or later) and nine skill folders. New repository text alone does not establish that a cached installed copy changed.
 
 ## Update this installed plugin
 
@@ -61,6 +61,6 @@ claude plugin update pm-prototype-os@pm-skills
 claude plugin list
 ```
 
-Use version 2.3.0 and nine skill folders as the check. Apply `/reload-plugins` if the host requests it, or verify in the next session. In supporting versions, enable auto-update for pm-skills in the plugin marketplace settings if desired. A marketplace listing refresh and an installed-plugin update are separate operations.
+Use version 2.4.0 (or later) and nine skill folders as the check. Apply `/reload-plugins` if the host requests it, or verify in the next session. In supporting versions, enable auto-update for pm-skills in the plugin marketplace settings if desired. A marketplace listing refresh and an installed-plugin update are separate operations.
 
 In Claude chat or Cowork, use the available plugin/marketplace refresh or update controls and inspect the loaded version. For manual uploads, replace the complete selected plugin or skill folder, including its references. A copied or uploaded snapshot does not track later GitHub changes. These instructions are contained in the plugin so an installed git-subdir package does not require a parent docs directory.

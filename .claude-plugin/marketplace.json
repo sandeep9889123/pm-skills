@@ -1,8 +1,8 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "pm-skills",
-  "version": "2.3.0",
-  "description": "Reliability-first PM operating system with 105 domain-specific skills and 60 chained workflows across 13 PM plugins. Includes model-agnostic prospect discovery, evidence-first business cases, enterprise transformation, GTM, market intelligence, automation, analytics, growth, and AI shipping.",
+  "version": "2.4.0",
+  "description": "Reliability-first PM operating system with 141 domain-specific skills and 67 chained workflows across 14 PM plugins. Includes MBB-style strategy consulting, model-agnostic prospect discovery, evidence-first business cases, enterprise transformation, GTM, market intelligence, automation, analytics, growth, and AI shipping.",
   "owner": {
     "name": "Sandeep Kumar M",
     "email": "211499229+sandeep9889123@users.noreply.github.com",
@@ -332,6 +332,31 @@
       ],
       "repository": "https://github.com/sandeep9889123/pm-skills",
       "homepage": "https://github.com/sandeep9889123/pm-skills/tree/main/pm-prototype-os",
+      "license": "MIT",
+      "strict": true,
+      "defaultEnabled": true
+    },
+    {
+      "name": "pm-strategy-consulting",
+      "displayName": "PM Strategy Consulting (MBB Toolkit)",
+      "description": "Thirty-six answer-first, evidence-labelled strategy consulting skills and seven chained workflows: problem framing, issue trees, hypotheses, market and profit-pool analysis, war games, options, pricing, business cases, diligence, synergies, integration, operating models, transformation, Pyramid storylines and executive decks, plus a free public-data MCP connector.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/sandeep9889123/pm-skills.git",
+        "path": "pm-strategy-consulting",
+        "ref": "main"
+      },
+      "category": "product-management",
+      "tags": [
+        "strategy-consulting",
+        "mbb",
+        "issue-tree",
+        "pyramid-principle",
+        "due-diligence",
+        "transformation"
+      ],
+      "repository": "https://github.com/sandeep9889123/pm-skills",
+      "homepage": "https://github.com/sandeep9889123/pm-skills/tree/main/pm-strategy-consulting",
       "license": "MIT",
       "strict": true,
       "defaultEnabled": true

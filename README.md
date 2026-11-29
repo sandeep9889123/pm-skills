@@ -1,8 +1,8 @@
 # PM Skills: Reliability-First Enterprise AI Edition
 
-> **105 PM skills and 60 chained workflows across 13 plugins.** Built for Claude, ChatGPT, Codex, Agent Skills compatible tools, and any capable LLM that can read Markdown.
+> **141 PM skills and 67 chained workflows across 14 plugins.** Built for Claude, ChatGPT, Codex, Agent Skills compatible tools, and any capable LLM that can read Markdown.
 
-A model-agnostic PM operating system for repeatable, evidence-led work across discovery, prospect discovery, strategy, execution, market research, analytics, GTM, growth, AI shipping, enterprise transformation, and business-case formation.
+A model-agnostic PM operating system for repeatable, evidence-led work across discovery, prospect discovery, strategy, strategy consulting, execution, market research, analytics, GTM, growth, AI shipping, enterprise transformation, and business-case formation.
 
 This repository is a fork and extension of [phuryn/pm-skills](https://github.com/phuryn/pm-skills). The upstream project created the core PM skills foundation. This fork adds reliability contracts, adversarial decision gates, enterprise workflows, business-case formation, prospect discovery, and portable packaging for higher-stakes PM work.
 
@@ -27,6 +27,7 @@ The reliability loop is:
 | Build reusable capabilities or sales transformation plays | `pm-enterprise-transformation` |
 | Build an evidence-first investment/business case | `pm-business-case` |
 | Build an approval-gated, evaluated AI or SaaS prototype | `pm-prototype-os` |
+| Work like an MBB strategy consultant: frame, structure, analyse, decide, communicate | `pm-strategy-consulting` |
 
 ## How the repository works
 
@@ -94,6 +95,7 @@ claude plugin install pm-ai-shipping@pm-skills
 claude plugin install pm-enterprise-transformation@pm-skills
 claude plugin install pm-business-case@pm-skills
 claude plugin install pm-prototype-os@pm-skills
+claude plugin install pm-strategy-consulting@pm-skills
 ```
 
 Claude can use skills automatically when relevant. To force a specific skill, reference the skill explicitly or use the namespaced skill form supported by your Claude surface. Workflows can be invoked with their slash command.
@@ -124,6 +126,7 @@ codex plugin add pm-ai-shipping@pm-skills
 codex plugin add pm-enterprise-transformation@pm-skills
 codex plugin add pm-business-case@pm-skills
 codex plugin add pm-prototype-os@pm-skills
+codex plugin add pm-strategy-consulting@pm-skills
 ```
 
 Codex installs the skill bundles natively. Claude-style slash commands are not assumed to exist in Codex. Use a plain-language workflow prompt instead, for example:
@@ -240,6 +243,7 @@ See [Using PM Skills with Claude, ChatGPT, Codex, and other LLMs](docs/USING_WIT
 | [`pm-enterprise-transformation`](pm-enterprise-transformation/) | 12 | 4 | Future capabilities, proof-to-GTM, sales transformation, tooling and automation |
 | [`pm-business-case`](pm-business-case/) | 6 | 5 | Evidence-led market/customer/economic proof and investment decisions |
 | [`pm-prototype-os`](pm-prototype-os/) | 9 | 5 | Model-neutral PM-to-prototype workflow, approval controls, AI engineering and UX quality |
+| [`pm-strategy-consulting`](pm-strategy-consulting/) | 36 | 7 | MBB-style problem framing, issue trees, hypotheses, market and profit pools, war games, options, business cases, diligence, transformation, storylines and decks |
 
 For every skill and workflow name, plus starter prompts, see [Full plugin and skill catalog](docs/PLUGIN_CATALOG.md).
 
@@ -301,6 +305,20 @@ Other LLMs:
 Use pm-business-case to build an investment-grade case. Create an evidence ledger first, compare BUILD/BUY/PARTNER/DO NOTHING, require reconstructable economics, define a falsifiable PoC, and produce the strongest rejection case before the recommendation.
 ```
 
+### Strategy consulting
+
+Claude:
+
+```text
+/pm-strategy-consulting:scope-engagement [client ask, decision-maker, deadline]
+```
+
+Other LLMs:
+
+```text
+Read pm-strategy-consulting/prompts/consulting-master.md from sandeep9889123/pm-skills and follow it. Frame the key question, build a MECE issue tree with day-one hypotheses and kill tests, and keep every claim labelled with its evidence state.
+```
+
 ### PRD and execution
 
 Claude:
@@ -358,10 +376,14 @@ Use `pm-prototype-os` (primary skill `ai-product-prototype-os`) for question-fir
 
 ## AI application evaluation, v2.3.0
 
-The repository now contains **105 PM skills and 60 chained workflows across 13 plugins**. The pm-prototype-os plugin contains nine skills, including eval-annotation-guidance, eval-error-discovery and llm-judge-calibration. Its application-eval procedure covers datasets, RAG and agent outcomes, graders, comparisons, task economics, observability, drift, feedback, incidents and AI UX evidence.
+Release 2.3.0 brought the repository to 105 skills; release 2.4.0 adds `pm-strategy-consulting` (see below). The pm-prototype-os plugin contains nine skills, including eval-annotation-guidance, eval-error-discovery and llm-judge-calibration. Its application-eval procedure covers datasets, RAG and agent outcomes, graders, comparisons, task economics, observability, drift, feedback, incidents and AI UX evidence.
 
 Use plain language, for example: “Use prototype-evaluation to design an eval suite for this assistant,” “Use eval-error-discovery on these traces,” or “Use llm-judge-calibration to assess these labels.” The same question/approval and zero-incremental-spend contracts apply. See [AI PM workflow guide](docs/AI_PM_WORKFLOWS.md) and [update instructions](docs/UPDATING.md).
 
 The [optional AI PM evidence extensions](evaluation/ai_pm/EXTENSIONS.md) include installed-host smoke plans, paired skill-on/off comparisons, a synthetic RAG fixture, trace and feedback imports, a technology evidence register, and optional Promptfoo and Playwright integrations. The guide lists the run commands and explains which checks use fixtures or require runtime observations.
 
 A repository update is available to the next use of current main. Previously installed plugins and manually uploaded skills may still be cached; verify the installed version before assuming an update loaded.
+
+## Strategy consulting toolkit, v2.4.0
+
+The repository now contains **141 PM skills and 67 chained workflows across 14 plugins**. The new `pm-strategy-consulting` plugin adds 36 MBB-style skills and seven workflows (`scope-engagement`, `diagnose-business`, `strategy-sprint`, `deal-diligence`, `plan-transformation`, `build-storyline`, `prep-steerco`). Twelve of its skills wrap deeper procedures in sibling plugins and still work standalone. Outputs are answer-first, and the plugin's contract adds that answer-first never upgrades evidence. It ships a zero-dependency MCP connector, `consulting-public-data`, for free World Bank, IMF and SEC EDGAR data, plus a browsing playbook for models that cannot run MCP. Entry point for any LLM: `pm-strategy-consulting/prompts/consulting-master.md`. See the [plugin README](pm-strategy-consulting/README.md).

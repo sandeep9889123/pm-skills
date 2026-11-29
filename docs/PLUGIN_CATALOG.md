@@ -1,6 +1,6 @@
 # PM Skills Plugin Catalog
 
-This is the browseable inventory for the 13-plugin PM Skills repository.
+This is the browseable inventory for the 14-plugin PM Skills repository.
 
 For installation instructions, see [USING_WITH_LLMS.md](USING_WITH_LLMS.md).
 
@@ -299,3 +299,56 @@ Use pm-business-case to evaluate this initiative. Build the evidence ledger befo
 **Workflows (5):** `/start-prototype`, `/review-phase`, `/build-prototype`, `/evaluate-prototype`, `/handoff-prototype`
 
 For application quality, request prototype-evaluation. For human labels, trace failures or automated judges, request the matching specialized skill. All nine remain portable Markdown; optional repository calculators require only Python's standard library. See [AI PM workflow guide](AI_PM_WORKFLOWS.md) and [updates](UPDATING.md).
+
+## 14. pm-strategy-consulting
+
+**Use for:** MBB-style strategy work end to end: engagement scoping, problem framing, issue trees, hypotheses, fact bases, expert calls, benchmarks, market sizing, profit pools, segmentation, war games, scenarios, strategic options, market entry, pricing, business cases, portfolio reviews, commercial due diligence, synergies, integration, operating models, organisation design, cost transformation, prioritisation, roadmaps, KPIs, change adoption, Pyramid storylines, exhibits, decks, decision memos, hostile Q&A and steering committee packs.
+
+**Skills (36):**
+
+- `benchmark-analyzer`
+- `business-case-builder`
+- `change-adoption-planner`
+- `commercial-due-diligence`
+- `competitor-war-gamer`
+- `cost-transformation-planner`
+- `customer-segmenter`
+- `decision-memo-writer`
+- `engagement-scoper`
+- `executive-deck-packager`
+- `exhibit-designer`
+- `expert-call-guide`
+- `fact-base-builder`
+- `hostile-qa-simulator`
+- `hypothesis-builder`
+- `initiative-prioritizer`
+- `issue-tree-architect`
+- `kpi-architect`
+- `market-entry-strategist`
+- `market-sizer`
+- `operating-model-designer`
+- `operational-diagnostic`
+- `org-design-architect`
+- `pmi-planner`
+- `portfolio-reviewer`
+- `pricing-strategist`
+- `problem-framer`
+- `profit-pool-mapper`
+- `pyramid-story-builder`
+- `scenario-planner`
+- `situation-assessor`
+- `steerco-pack-builder`
+- `strategic-options-grid`
+- `synergy-modeler`
+- `transformation-roadmapper`
+- `value-chain-analyzer`
+
+**Workflows (7):** `/scope-engagement`, `/diagnose-business`, `/strategy-sprint`, `/deal-diligence`, `/plan-transformation`, `/build-storyline`, `/prep-steerco`
+
+**Connector:** `consulting-public-data` MCP server (World Bank, IMF, SEC EDGAR; free, no keys).
+
+**Starter prompt:**
+
+```text
+Read pm-strategy-consulting/prompts/consulting-master.md and follow it. Frame this client problem as an answer-neutral key question, build a MECE issue tree, write day-one hypotheses with kill tests, and list the first data request.
+```

@@ -450,3 +450,7 @@ Every real-world failure should create one of three artifacts:
 This creates a reliability flywheel:
 
 `Observed failure → scenario → guard → regression test → stronger skill`
+
+### pm-strategy-consulting
+
+Twelve scenario families (SC1 to SC12) covering answer-first overconfidence, sponsor answers as key questions, non-MECE double counting, hypotheses without kill tests, reuse of illustrative numbers, benchmark gaps as targets, passive-competitor business cases, synergy and savings inflation, management plans as base cases, gun-jumping and MNPI, headcount-first organisation design, and polish that hides blockers. Full definitions: [STRATEGY_CONSULTING_SCENARIOS.md](STRATEGY_CONSULTING_SCENARIOS.md).

@@ -84,6 +84,8 @@ claude plugin install pm-toolkit@pm-skills
 claude plugin install pm-ai-shipping@pm-skills
 claude plugin install pm-enterprise-transformation@pm-skills
 claude plugin install pm-business-case@pm-skills
+claude plugin install pm-prototype-os@pm-skills
+claude plugin install pm-strategy-consulting@pm-skills
 ```
 
 ### Invoke
@@ -146,6 +148,8 @@ codex plugin add pm-toolkit@pm-skills
 codex plugin add pm-ai-shipping@pm-skills
 codex plugin add pm-enterprise-transformation@pm-skills
 codex plugin add pm-business-case@pm-skills
+codex plugin add pm-prototype-os@pm-skills
+codex plugin add pm-strategy-consulting@pm-skills
 ```
 
 ### Invoke
@@ -372,3 +376,15 @@ The user must answer 5–10 questions at the start of each new task; no duplicat
 ## Updated repository and cached installations
 
 Release 2.3.0 adds three evaluation skills to pm-prototype-os and expands application-eval procedures. Read [update instructions](UPDATING.md) for marketplace/plugin refresh, copied or uploaded folders and version verification. Direct current-main access reads the new files; installed or manually uploaded snapshots may retain old contents. See [AI PM workflow map](AI_PM_WORKFLOWS.md) for task routing and evidence limits.
+
+## Strategy Consulting (MBB Toolkit): use across LLMs
+
+Plugin `pm-strategy-consulting`: 36 skills, 7 workflows and an optional MCP connector.
+
+- **Claude Code/Cowork:** install `pm-strategy-consulting` and use `/pm-strategy-consulting:scope-engagement` (or any of the seven workflows), or ask for a skill by name. The `consulting-public-data` MCP server starts with the plugin if `python3` (3.9+) is available.
+- **Codex:** install from the Codex marketplace and run workflows in plain language ("follow pm-strategy-consulting/commands/strategy-sprint.md"). Add the MCP server through `~/.codex/config.toml` as described in `pm-strategy-consulting/connectors/README.md`.
+- **ChatGPT:** upload an individual skill folder, or connect GitHub and ask: "Read pm-strategy-consulting/prompts/consulting-master.md from sandeep9889123/pm-skills and follow it." Use `pm-strategy-consulting/connectors/data-source-playbook.md` with browsing for public data.
+- **Other LLMs:** attach `prompts/consulting-master.md`, `references/consulting-reliability-contract.md` and the needed `SKILL.md` files.
+
+Worked-example numbers in these skills are ILLUSTRATIVE; models must not reuse them as evidence. When no data tool works, external claims are `coverage incomplete / UNKNOWN`.
+

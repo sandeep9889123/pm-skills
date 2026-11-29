@@ -4,7 +4,7 @@ Guidance for AI agents, including Claude Code, Cowork, Codex, and other capable 
 
 ## Project Overview
 
-**PM Skills: Reliability-First Enterprise AI Edition** (`sandeep9889123/pm-skills`) is a fork of `phuryn/pm-skills` with **13 independent plugins, 105 skills, and 60 commands/workflows**.
+**PM Skills: Reliability-First Enterprise AI Edition** (`sandeep9889123/pm-skills`) is a fork of `phuryn/pm-skills` with **14 independent plugins, 141 skills, and 67 commands/workflows**.
 
 The upstream project supplies the core PM framework foundation. This fork adds reliability contracts, adversarial scenarios, semantic behavior guards, enterprise transformation, reliability-first business-case automation, model-agnostic prospect discovery, behavioral evaluation, and cross-LLM packaging for Claude, Codex, ChatGPT Skills, and Agent Skills compatible runtimes.
 
@@ -60,7 +60,7 @@ pm-skills/
 ├── evaluation/                      <- golden cases + captured-output scorer
 ├── docs/                            <- LLM usage guidance + quality/reliability standards
 ├── tests/                           <- structural + semantic + eval-harness tests
-└── pm-{name}/                       <- 13 plugin directories
+└── pm-{name}/                       <- 14 plugin directories
     ├── .claude-plugin/plugin.json   <- Claude plugin metadata
     ├── .codex-plugin/plugin.json    <- Codex plugin metadata; exposes ./skills/
     ├── skills/{skill}/SKILL.md      <- portable capability source
@@ -71,7 +71,7 @@ pm-skills/
 
 User-facing installation guidance lives in `README.md` and `docs/USING_WITH_LLMS.md`. The complete inventory lives in `docs/PLUGIN_CATALOG.md`.
 
-### The 13 plugins
+### The 14 plugins
 
 | Plugin | Focus |
 |---|---|
@@ -88,6 +88,7 @@ User-facing installation guidance lives in `README.md` and `docs/USING_WITH_LLMS
 | `pm-enterprise-transformation` | Future capabilities, client proof to GTM, sales transformation, tooling/automation |
 | `pm-business-case` | Evidence-led business cases, proof gates, economics, falsification, investment decisions |
 | `pm-prototype-os` | AI product workflow, architecture, UX, application evals, annotation, error discovery and judge calibration |
+| `pm-strategy-consulting` | MBB-style framing, issue trees, hypotheses, fact bases, market and profit pools, war games, options, business cases, diligence, operating models, transformation, storylines and decks |
 
 ## Key Design Rules
 
@@ -261,3 +262,20 @@ The behavioral harness makes quality measurable on defined cases. It does not pr
 ## AI PM evaluation routing, v2.3.0
 
 Use the matching pm-prototype-os procedure for approved AI PM tasks: prototype-evaluation for application evals and operating evidence; eval-annotation-guidance for labels/adjudication; eval-error-discovery for trace review; llm-judge-calibration for automated-grader alignment; prototype-ai-architecture for mechanisms, routing and task economics. Core procedures remain self-contained. Preserve the existing question, phase, spending and lineage contracts. The optional local arithmetic in evaluation/ai_pm has no provider calls. Do not silently equate its synthetic fixtures with measured application or Claude performance.
+
+## Strategy Consulting plugin, v2.4.0
+
+`pm-strategy-consulting` holds 36 skills and 7 workflows modelled on top-tier strategy consulting practice. Its shared contract is `pm-strategy-consulting/references/consulting-reliability-contract.md`; every `SKILL.md` repeats the essential rules inline so single-skill uploads keep them.
+
+Mandatory rules:
+
+- Answer-first is an ordering rule; it never upgrades evidence. Governing thoughts are calibrated to their weakest load-bearing support.
+- Every hypothesis has a pre-registered kill test; the sponsor's preferred answer (H0) is tested like any other.
+- Issue trees and lever trees show their MECE test and an honest residual; no double counting.
+- Worked-example numbers are labelled ILLUSTRATIVE and are never evidence.
+- People-impacting work (org design, cost, integration) keeps design logic separate from decisions about individuals; legal and consultation obligations stay `UNKNOWN` until qualified advisers confirm.
+- Deal work respects clean-team and pre-close rules; expert calls never seek material non-public information.
+- Inherited P0 blockers survive storylines, decks, memos and steering packs.
+- Twelve wrapper skills name their delegate skill in a sibling plugin by repository path and contain a condensed fallback method; commands reference only intra-plugin skills.
+
+The optional connector `pm-strategy-consulting/connectors/public_data_mcp.py` is a standard-library MCP server for World Bank, IMF and SEC EDGAR data, declared in the plugin's `.mcp.json`. Tool failures return "coverage incomplete / UNKNOWN"; never substitute remembered numbers. Offline tests: `tests/test_strategy_consulting_connector.py`; contract tests: `tests/test_strategy_consulting_contracts.py`.

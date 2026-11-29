@@ -186,6 +186,21 @@
       },
       "category": "Productivity",
       "description": "AI product workflow and application evaluations with nine portable skills"
+    },
+    {
+      "name": "pm-strategy-consulting",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/sandeep9889123/pm-skills.git",
+        "path": "pm-strategy-consulting",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity",
+      "description": "MBB-style strategy consulting with thirty-six portable skills"
     }
   ]
 }

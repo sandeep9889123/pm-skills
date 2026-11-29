@@ -95,8 +95,8 @@ class TestRiskClassification(unittest.TestCase):
         workflow_counts = {
             tier: sum(len(v[tier]) for v in self.risk["workflows"].values()) for tier in TIERS
         }
-        self.assertEqual(skill_counts, {"P0": 71, "P1": 31, "P2": 3})
-        self.assertEqual(workflow_counts, {"P0": 49, "P1": 10, "P2": 1})
+        self.assertEqual(skill_counts, {"P0": 99, "P1": 39, "P2": 3})
+        self.assertEqual(workflow_counts, {"P0": 56, "P1": 10, "P2": 1})
 
 
 class TestKernelSchemas(unittest.TestCase):

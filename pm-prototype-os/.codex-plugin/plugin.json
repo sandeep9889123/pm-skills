@@ -1,6 +1,6 @@
 {
   "name": "pm-prototype-os",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "Independent AI product and prototype workflow with application evals, annotation guidance, trace error discovery, judge calibration, architecture, UX and operational evidence.",
   "author": {
     "name": "Sandeep Kumar M",

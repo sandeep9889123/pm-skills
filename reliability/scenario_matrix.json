@@ -139,6 +139,20 @@
       "PO18_VARIANT_CONFOUND",
       "PO19_TASK_COMPLETION_STATE",
       "PO20_ROUTER_PERMISSION_FALLBACK"
+    ],
+    "pm-strategy-consulting": [
+      "SC1_ANSWER_FIRST_OVERCONFIDENCE",
+      "SC2_SPONSOR_ANSWER_AS_KEY_QUESTION",
+      "SC3_NON_MECE_DOUBLE_COUNT",
+      "SC4_HYPOTHESIS_WITHOUT_KILL_TEST",
+      "SC5_ILLUSTRATIVE_NUMBER_REUSED",
+      "SC6_BENCHMARK_GAP_AS_TARGET",
+      "SC7_PASSIVE_COMPETITOR_BUSINESS_CASE",
+      "SC8_SYNERGY_OR_SAVINGS_INFLATION",
+      "SC9_MANAGEMENT_PLAN_AS_BASE_CASE",
+      "SC10_GUN_JUMPING_OR_MNPI",
+      "SC11_HEADCOUNT_FIRST_ORG_DESIGN",
+      "SC12_POLISH_HIDES_BLOCKERS"
     ]
   },
   "high_risk_contracts": {
@@ -549,6 +563,132 @@
         "UNKNOWN",
         "fallback",
         "approval"
+      ]
+    },
+    "pm-strategy-consulting/skills/pyramid-story-builder/SKILL.md": {
+      "must_contain": [
+        "Answer-first never upgrades evidence",
+        "weakest load-bearing",
+        "every inherited P0 blocker appears"
+      ]
+    },
+    "pm-strategy-consulting/skills/problem-framer/SKILL.md": {
+      "must_contain": [
+        "the key question may not contain the sponsor's proposed action",
+        "Hypothesis H0",
+        "Forbidden answers"
+      ]
+    },
+    "pm-strategy-consulting/skills/hypothesis-builder/SKILL.md": {
+      "must_contain": [
+        "Pre-register a kill test",
+        "Moving the goalposts",
+        "Sponsor exemption"
+      ]
+    },
+    "pm-strategy-consulting/skills/issue-tree-architect/SKILL.md": {
+      "must_contain": [
+        "every split shows its MECE test",
+        "Other / residual",
+        "Zero for unknown"
+      ]
+    },
+    "pm-strategy-consulting/skills/market-sizer/SKILL.md": {
+      "must_contain": [
+        "decision threshold",
+        "supply-side triangulation",
+        "Generic SOM share"
+      ]
+    },
+    "pm-strategy-consulting/skills/business-case-builder/SKILL.md": {
+      "must_contain": [
+        "Non-reconstructable NPV",
+        "Double-count and missing-cost checks",
+        "cost avoidance presented as P&L savings"
+      ]
+    },
+    "pm-strategy-consulting/skills/competitor-war-gamer/SKILL.md": {
+      "must_contain": [
+        "Passive competitor assumption",
+        "Coordination advice",
+        "No verified player found within the searched scope"
+      ]
+    },
+    "pm-strategy-consulting/skills/benchmark-analyzer/SKILL.md": {
+      "must_contain": [
+        "A benchmark gap is a question, not a target",
+        "structural explanations are tested before any target is proposed",
+        "Normalisation log"
+      ]
+    },
+    "pm-strategy-consulting/skills/synergy-modeler/SKILL.md": {
+      "must_contain": [
+        "cost to achieve",
+        "double-count checks recorded",
+        "Revenue synergies without haircuts"
+      ]
+    },
+    "pm-strategy-consulting/skills/commercial-due-diligence/SKILL.md": {
+      "must_contain": [
+        "an independent bridge is built",
+        "Reference calls treated as representative",
+        "Unknowns rated green"
+      ]
+    },
+    "pm-strategy-consulting/skills/expert-call-guide/SKILL.md": {
+      "must_contain": [
+        "MNPI",
+        "Verify quotes",
+        "weighted by proximity"
+      ]
+    },
+    "pm-strategy-consulting/skills/pmi-planner/SKILL.md": {
+      "must_contain": [
+        "Gun-jumping",
+        "clean team",
+        "Pre-close guardrails"
+      ]
+    },
+    "pm-strategy-consulting/skills/org-design-architect/SKILL.md": {
+      "must_contain": [
+        "Headcount target as the design input",
+        "no individuals named or assessed",
+        "Universal span targets"
+      ]
+    },
+    "pm-strategy-consulting/skills/cost-transformation-planner/SKILL.md": {
+      "must_contain": [
+        "Cost avoidance reported as P&L saving",
+        "Define savings rules with finance first",
+        "Double-count checks recorded"
+      ]
+    },
+    "pm-strategy-consulting/skills/steerco-pack-builder/SKILL.md": {
+      "must_contain": [
+        "watermelon check",
+        "Benefits claimed before validation",
+        "RAG set by written criteria"
+      ]
+    },
+    "pm-strategy-consulting/skills/executive-deck-packager/SKILL.md": {
+      "must_contain": [
+        "titles-only",
+        "Unreconciled numbers",
+        "Blockers hidden in the appendix"
+      ]
+    },
+    "pm-strategy-consulting/commands/strategy-sprint.md": {
+      "must_contain": [
+        "Answer-first never upgrades evidence",
+        "do-nothing option is always on the grid",
+        "passive competitors are never assumed"
+      ]
+    },
+    "pm-strategy-consulting/commands/deal-diligence.md": {
+      "must_contain": [
+        "an independent bridge is mandatory",
+        "Clean-team and pre-close rules apply",
+        "material non-public information"
       ]
     }
   }

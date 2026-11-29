@@ -1,6 +1,20 @@
 # Changelog
 
-## Unreleased
+## v2.4.0 - 2026-11-29
+
+### Strategy Consulting (MBB Toolkit)
+
+- Add the 14th plugin, `pm-strategy-consulting`, with 36 skills and 7 chained workflows, bringing the repository to 141 skills and 67 workflows. Authored by Sandeep Kumar M, with Claude (Anthropic) as contributor.
+- Skills cover the full consulting arc. Diagnose: problem-framer, situation-assessor, hypothesis-builder, issue-tree-architect, engagement-scoper, fact-base-builder, expert-call-guide, benchmark-analyzer. Analyze: market-sizer, profit-pool-mapper, competitor-war-gamer, customer-segmenter, scenario-planner, value-chain-analyzer, commercial-due-diligence, operational-diagnostic. Decide: strategic-options-grid, pricing-strategist, business-case-builder, portfolio-reviewer, market-entry-strategist, synergy-modeler. Execute: operating-model-designer, initiative-prioritizer, transformation-roadmapper, kpi-architect, org-design-architect, cost-transformation-planner, pmi-planner, change-adoption-planner, steerco-pack-builder. Communicate: pyramid-story-builder, decision-memo-writer, hostile-qa-simulator, executive-deck-packager, exhibit-designer.
+- Workflows: `/scope-engagement`, `/diagnose-business`, `/strategy-sprint`, `/deal-diligence`, `/plan-transformation`, `/build-storyline`, `/prep-steerco`, each with a plain-language equivalent for non-Claude runtimes.
+- Twelve skills wrap deeper procedures in sibling plugins (market-sizing, pricing, the business-case engine, segmentation, metrics, prioritisation, competitor analysis, red teams, outcome roadmaps, SWOT/PESTLE/Five Forces, product strategy, the decision workflow). Each names its delegate by repository path and keeps a condensed fallback, so it works when the sibling plugin is not installed.
+- Add a consulting reliability contract: answer-first never upgrades evidence; pre-registered kill tests for every hypothesis including the sponsor's; MECE checks with honest residuals; ILLUSTRATIVE labelling of worked-example numbers; separation of design logic from decisions about individuals; clean-team, gun-jumping and MNPI guardrails; inherited P0 blockers carried into decks, memos and steering packs.
+- Add `consulting-public-data`, a zero-dependency MCP server (Python standard library) with eight tools for World Bank indicators, IMF World Economic Outlook series and SEC EDGAR filings, XBRL company concepts and frames. Declared in the plugin's `.mcp.json` with an optional SEC contact setting; tool failures report "coverage incomplete / UNKNOWN". During development the tools were exercised against the live World Bank, IMF and SEC endpoints and through the official MCP Python SDK client; CI tests run offline with mocked responses.
+- Add a no-MCP data playbook and a model-agnostic master prompt (`pm-strategy-consulting/prompts/consulting-master.md`) for use from a repository link.
+- Add 12 strategy-consulting adversarial scenarios, 18 new high-risk guard contracts, P0/P1 classifications for all new skills and workflows, 30 behavioural case definitions (status NOT_RUN), and contract and connector test suites. No live-model benchmark result is claimed.
+- Update both marketplaces, all provider manifests to 2.4.0, root and plugin READMEs, the plugin catalog, update and multi-LLM guides, and CLAUDE.md.
+
+### Evaluation tooling
 
 - Add optional installed-skill smoke observations and a matched skill-on/off comparison using the existing Wave 7 case and workflow map.
 - Add a local extractive RAG fixture, optional Promptfoo and Playwright adapters, and redacted trace, feedback and technology evidence imports.

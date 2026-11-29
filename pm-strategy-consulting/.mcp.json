@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "consulting-public-data": {
+      "command": "python3",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/connectors/public_data_mcp.py"],
+      "env": {
+        "PM_SKILLS_SEC_CONTACT": "${user_config.sec_contact}"
+      }
+    }
+  }
+}
