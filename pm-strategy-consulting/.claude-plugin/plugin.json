@@ -1,15 +1,13 @@
 {
   "name": "pm-strategy-consulting",
-  "displayName": "PM Strategy Consulting (MBB Toolkit)",
-  "version": "2.4.0",
-  "description": "MBB-style strategy consulting toolkit: 36 skills and 7 chained workflows covering problem framing, issue trees, hypotheses, market and profit-pool analysis, war-gaming, options, pricing, business cases, operating models, transformation, deals, Pyramid storylines, decision memos and executive decks. Answer-first, evidence-labelled, with a free public-data MCP connector.",
+  "version": "2.4.1",
+  "description": "MBB-style strategy consulting toolkit: 36 skills and 7 chained workflows covering problem framing, issue trees, hypotheses, market and profit-pool analysis, war-gaming, options, pricing, business cases, operating models, transformation, deals, Pyramid storylines, decision memos and executive decks. Answer-first and evidence-labelled. Created by Sandeep Kumar M with Claude (Anthropic) as contributor.",
   "author": {
     "name": "Sandeep Kumar M",
     "email": "211499229+sandeep9889123@users.noreply.github.com",
     "url": "https://github.com/sandeep9889123"
   },
   "homepage": "https://github.com/sandeep9889123/pm-skills/tree/main/pm-strategy-consulting",
-  "repository": "https://github.com/sandeep9889123/pm-skills",
   "license": "MIT",
   "keywords": [
     "strategy-consulting",
@@ -22,22 +20,5 @@
     "due-diligence",
     "operating-model",
     "transformation"
-  ],
-  "metadata": {
-    "contributors": [
-      {
-        "name": "Claude (Anthropic)",
-        "role": "Contributor: co-authored skills, commands, connector and tests"
-      }
-    ]
-  },
-  "userConfig": {
-    "sec_contact": {
-      "type": "string",
-      "title": "SEC EDGAR contact (optional)",
-      "description": "Name and email sent as the User-Agent to SEC EDGAR, as SEC fair-access policy requires, for example 'Jane Doe jane@example.com'. Leave empty to disable the SEC tools; World Bank and IMF tools work without it.",
-      "required": false,
-      "default": ""
-    }
-  }
+  ]
 }

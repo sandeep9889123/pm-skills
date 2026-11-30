@@ -1,5 +1,15 @@
 # Changelog
 
+## v2.4.1 - 2026-11-30
+
+### Installability on Claude on the web, the desktop app and Cowork
+
+- Fix `pm-strategy-consulting` not installing from **Customize > Plugins** on claude.ai, the Claude desktop app and Cowork. Its manifest now uses only the seven fields the other 13 installable plugins use (`name`, `version`, `description`, `author`, `homepage`, `license`, `keywords`); `displayName`, `repository`, `metadata` and `userConfig` were removed. Contributor credit (Claude, Anthropic) moves to the manifest description, README and changelog.
+- The `consulting-public-data` MCP connector is now opt-in: the plugin no longer ships an auto-loaded `.mcp.json` or a `${user_config.*}` reference. Install it with one `claude mcp add` command, the desktop app's developer settings, Codex `config.toml` or any MCP client, using `connectors/mcp-servers.example.json`. SEC contact comes from `PM_SKILLS_SEC_CONTACT` or `SEC_USER_AGENT`.
+- Add `scripts/build_plugin_zips.py`, which packages each plugin as its own upload-ready `.zip` (one `.claude-plugin/plugin.json` inside a single top-level folder, no caches), and attach those zips to every GitHub Release from the release workflow. GitHub's whole-repository ZIP holds all 14 plugins and cannot be uploaded as a plugin.
+- Add install and troubleshooting steps for claude.ai, the desktop app and Cowork (marketplace **Check for updates**, single-plugin zip upload, `.zip` rather than `.plugin`) to the plugin README, `docs/UPDATING.md` and `docs/USING_WITH_LLMS.md`.
+- Add `tests/test_plugin_installability.py`, enforcing the installable shape for all 14 plugins: common manifest fields only, no top-level `bin/`, no auto-loaded `.mcp.json` or `userConfig`, and valid single-plugin zips.
+
 ## v2.4.0 - 2026-11-29
 
 ### Strategy Consulting (MBB Toolkit)

@@ -7,7 +7,8 @@ name: Tag and release from CHANGELOG
 #      (the suite also asserts every plugin.json carries the same version), then
 #   2. create a lightweight tag with that version name at the pushed commit, and
 #   3. publish a GitHub Release for that tag with the matching CHANGELOG
-#      section as the notes.
+#      section as the notes, and
+#   4. attach one upload-ready .zip per plugin (scripts/build_plugin_zips.py).
 #
 # CHANGELOG is the source of truth; the tag and the Release are deterministic
 # projections of it. Adapted from phuryn/claude-usage's tag-on-merge workflow,
@@ -172,3 +173,19 @@ jobs:
             --title "$VERSION" \
             --notes-file "$notes"
           echo "Released $VERSION."
+
+      - name: Attach one upload-ready zip per plugin to the Release
+        if: steps.detect.outputs.version != ''
+        env:
+          VERSION: ${{ steps.detect.outputs.version }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          # Claude on the web, the desktop app and Cowork accept an uploaded .zip
+          # holding exactly one .claude-plugin/plugin.json. GitHub's repository
+          # ZIP holds every plugin, so publish one archive per plugin instead.
+          # --clobber keeps re-runs idempotent.
+          python3 scripts/build_plugin_zips.py --out dist
+          gh release upload "$VERSION" dist/*.zip --clobber
+          echo "Attached $(ls dist/*.zip | wc -l) plugin zips to $VERSION."

@@ -1,6 +1,6 @@
 # Use the updated repository and installed skills
 
-Release 2.4.0 contains 141 skills across 14 plugins. The new pm-strategy-consulting plugin has 36 skills, seven commands and an optional MCP connector; pm-prototype-os has nine skills and five commands. Check the actual installed plugin version and skill names before assuming a new procedure loaded.
+Release 2.4.1 contains 141 skills across 14 plugins. The pm-strategy-consulting plugin (added in 2.4.0) has 36 skills, seven commands and an opt-in MCP connector; pm-prototype-os has nine skills and five commands. Check the actual installed plugin version and skill names before assuming a new procedure loaded.
 
 ## Direct repository use
 
@@ -31,8 +31,12 @@ Refresh or update the repository-backed plugin using the host's supported plugin
 
 ## Verify what loaded
 
-Check pm-prototype-os/.claude-plugin/plugin.json or .codex-plugin/plugin.json for version 2.4.0 and the actual presence of eval-annotation-guidance, eval-error-discovery and llm-judge-calibration. Ask for a task and inspect whether the relevant new procedure/reference was actually used. Presence and activation do not prove correctness; evaluate outputs against your product evidence.
+Check pm-prototype-os/.claude-plugin/plugin.json or .codex-plugin/plugin.json for version 2.4.0 or later and the actual presence of eval-annotation-guidance, eval-error-discovery and llm-judge-calibration. Ask for a task and inspect whether the relevant new procedure/reference was actually used. Presence and activation do not prove correctness; evaluate outputs against your product evidence.
 
 Verified documentation, 2026-11-15: [Claude Code plugin management](https://code.claude.com/docs/en/discover-plugins) and [Claude plugin usage](https://support.claude.com/en/articles/13837440-use-plugins-in-claude). Recheck platform instructions when the UI or command behavior changes.
 
-For pm-strategy-consulting, check `pm-strategy-consulting/.claude-plugin/plugin.json` for version 2.4.0 and 36 folders under `skills/`. In Claude Code, run `/mcp` to see whether the `consulting-public-data` server started; it needs Python 3.9 or later available as `python3`.
+For pm-strategy-consulting, check `pm-strategy-consulting/.claude-plugin/plugin.json` for version 2.4.1 or later and 36 folders under `skills/`. The `consulting-public-data` connector is opt-in; see `pm-strategy-consulting/connectors/README.md`.
+
+## Claude on the web, the desktop app and Cowork
+
+Plugins added in **Customize > Plugins** are saved to your claude.ai account. After a release adds a plugin, open the `sandeep9889123/pm-skills` marketplace there and select **Check for updates** (or turn on **Sync automatically**); a new plugin does not appear until the marketplace refreshes. To upload instead, download the plugin's own zip (for example `pm-strategy-consulting.zip`) from the release assets and use **Add > Upload plugin**. GitHub's repository ZIP contains all plugins and is refused, and `.plugin` files fail; upload a single-plugin `.zip`.

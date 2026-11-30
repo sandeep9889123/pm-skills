@@ -35,7 +35,7 @@ import urllib.request
 from datetime import datetime, timezone
 
 SERVER_NAME = "consulting-public-data"
-SERVER_VERSION = "2.4.0"
+SERVER_VERSION = "2.4.1"
 SUPPORTED_PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]
 LATEST_PROTOCOL_VERSION = SUPPORTED_PROTOCOL_VERSIONS[0]
 
@@ -338,7 +338,7 @@ def _sec_contact():
         raise ToolError(
             "SEC EDGAR requires a User-Agent with a contact name and email under its fair-access policy. "
             "Set PM_SKILLS_SEC_CONTACT (or SEC_USER_AGENT) to something like 'Jane Doe jane@example.com', "
-            "or set the plugin's sec_contact option. SEC coverage incomplete / UNKNOWN until then.")
+            "in the MCP server's environment. SEC coverage incomplete / UNKNOWN until then.")
     return contact
 
 

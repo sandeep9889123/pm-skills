@@ -22,33 +22,33 @@ If neither MCP nor browsing is available, the skills mark external claims `cover
 | `sec_recent_filings` | SEC EDGAR submissions | Contact email | Recent 10-K, 10-Q, 8-K filings with document links, SIC code |
 | `sec_frame` | SEC EDGAR XBRL frames | Contact email | One line item across all US filers for a period (peer screens, supply-side sizing) |
 
-SEC's fair-access policy requires a User-Agent that names you and gives a contact email. The server never invents one. Set it as shown below, or the SEC tools return an explanatory error while the World Bank and IMF tools keep working.
+SEC's fair-access policy requires a User-Agent that names you and gives a contact email. The server never invents one. Set `PM_SKILLS_SEC_CONTACT` (or `SEC_USER_AGENT`) as shown below, or the SEC tools return an explanatory error while the World Bank and IMF tools keep working.
 
-## Install
+## Install (opt-in)
 
-### Claude Code / Cowork (automatic)
+The connector is **not** started automatically by the plugin. Claude on the web, the desktop app and Cowork install plugins to your claude.ai account, and keeping the plugin to plain skills and commands (like the other 13 plugins in this repository) keeps it installable on every surface. Add the connector separately wherever you want it. It needs Python 3.9 or later.
 
-When the `pm-strategy-consulting` plugin is enabled, Claude Code starts the server from the plugin's `.mcp.json`:
-
-```json
-{
-  "mcpServers": {
-    "consulting-public-data": {
-      "command": "python3",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/connectors/public_data_mcp.py"],
-      "env": { "PM_SKILLS_SEC_CONTACT": "${user_config.sec_contact}" }
-    }
-  }
-}
-```
-
-The plugin asks for the optional `sec_contact` value when it is enabled. Requirements: Python 3.9 or later available as `python3`. On Windows, if only `python` exists, edit the command in a project-level `.mcp.json` copy.
-
-### Claude Code without the plugin
+First get the server file, either from a clone of this repository or as a single download:
 
 ```bash
-claude mcp add --transport stdio consulting-public-data --env PM_SKILLS_SEC_CONTACT="Your Name you@example.com" -- python3 /absolute/path/to/pm-skills/pm-strategy-consulting/connectors/public_data_mcp.py
+mkdir -p ~/pm-skills-connectors
+curl -fsSL -o ~/pm-skills-connectors/public_data_mcp.py \
+  https://raw.githubusercontent.com/sandeep9889123/pm-skills/main/pm-strategy-consulting/connectors/public_data_mcp.py
 ```
+
+### Claude Code
+
+```bash
+claude mcp add --transport stdio --scope user consulting-public-data \
+  --env PM_SKILLS_SEC_CONTACT="Your Name you@example.com" \
+  -- python3 ~/pm-skills-connectors/public_data_mcp.py
+```
+
+Run `/mcp` in a session to confirm it is connected. Leave out `--env ...` if you do not need SEC data.
+
+### Claude desktop app (chat and Cowork on your computer)
+
+Local MCP servers in the desktop app are configured in its developer settings (the `claude_desktop_config.json` file). Add the entry from `mcp-servers.example.json` in this folder, replacing the path with the absolute path to `public_data_mcp.py`, then restart the app. Claude on the web cannot start programs on your computer, so the connector is not available in browser chat; use `data-source-playbook.md` there instead.
 
 ### Codex
 
@@ -57,20 +57,17 @@ Add to `~/.codex/config.toml`:
 ```toml
 [mcp_servers.consulting-public-data]
 command = "python3"
-args = ["/absolute/path/to/pm-skills/pm-strategy-consulting/connectors/public_data_mcp.py"]
+args = ["/absolute/path/to/public_data_mcp.py"]
 env = { PM_SKILLS_SEC_CONTACT = "Your Name you@example.com" }
 ```
 
-### Claude Desktop, Cursor and other MCP clients
+### Cursor and other MCP clients
 
-Use the client's stdio MCP configuration with command `python3` and the absolute path to `public_data_mcp.py`, plus the `PM_SKILLS_SEC_CONTACT` environment variable.
+Use the client's stdio MCP configuration with command `python3`, the absolute path to `public_data_mcp.py`, and the `PM_SKILLS_SEC_CONTACT` environment variable. `mcp-servers.example.json` shows the common JSON shape.
 
 ### ChatGPT and other chat products
 
-These usually connect only to remote (HTTP) MCP servers. This server is local (stdio). Two alternatives:
-
-1. Let the model browse the public APIs directly using `data-source-playbook.md` in this folder (works whenever web browsing is available).
-2. Run the server on a machine you control and expose it through an MCP-compatible HTTP bridge. This is outside the scope of this plugin; check your product's connector documentation.
+These usually connect only to remote (HTTP) MCP servers. This server is local (stdio). Let the model browse the public APIs directly using `data-source-playbook.md` in this folder (works whenever web browsing is available).
 
 ### Command line (no MCP at all)
 
@@ -89,7 +86,7 @@ PM_SKILLS_SEC_CONTACT="Your Name you@example.com" python3 public_data_mcp.py cal
 
 ## Verification status
 
-The server was exercised against the live World Bank, IMF and SEC endpoints and through the official MCP Python SDK client during development (see `CHANGELOG.md`, v2.4.0). The repository's automated tests run offline with mocked responses, so CI does not depend on these services being available. Public APIs change; if a tool starts failing, the error message names the URL so the change can be diagnosed.
+The server was exercised against the live World Bank, IMF and SEC endpoints and through the official MCP Python SDK client during development (see `CHANGELOG.md`, v2.4.0 and v2.4.1). The repository's automated tests run offline with mocked responses, so CI does not depend on these services being available. Public APIs change; if a tool starts failing, the error message names the URL so the change can be diagnosed.
 
 ## Other free connectors that pair well
 

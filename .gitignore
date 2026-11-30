@@ -10,3 +10,6 @@ __pycache__/
 evaluation/runs/
 evaluation/manual-runs/
 evaluation/reports/
+
+# Per-plugin upload zips built by scripts/build_plugin_zips.py
+dist/

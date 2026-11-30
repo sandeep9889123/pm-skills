@@ -14,12 +14,41 @@ See the shared guide: [docs/USING_WITH_LLMS.md](https://github.com/sandeep988912
 
 ### Claude Code / Cowork
 
+#### Claude on the web, the Claude desktop app and Cowork
+
+Plugins you add here are saved to your claude.ai account and appear in chat, Cowork and Claude Code.
+
+**Option A: from the marketplace (recommended).**
+
+1. Open **Customize > Plugins**.
+2. If you have not added this repository yet: **Add > Add marketplace**, enter `sandeep9889123/pm-skills`.
+3. If you added it earlier, open the marketplace and select **Check for updates** (or turn on **Sync automatically**) first; a new plugin or version does not appear until the marketplace refreshes.
+4. Find **pm-strategy-consulting** and select **Add**.
+
+**Option B: upload the plugin file.**
+
+1. Download `pm-strategy-consulting.zip` from the assets of the [latest release](https://github.com/sandeep9889123/pm-skills/releases/latest).
+2. **Customize > Plugins > Add > Upload plugin**, and select the zip.
+
+Do not upload GitHub's green **Code > Download ZIP** file: it contains all 14 plugins, and the upload accepts an archive with exactly one `.claude-plugin/plugin.json`. Upload a `.zip`, not a `.plugin` file.
+
+After adding, type `/` in a chat and filter by `pm-strategy-consulting` to see the skills and workflows. In chat, workflows load as skills; in Cowork you can run them as `/pm-strategy-consulting:scope-engagement`.
+
+#### Claude Code command line
+
 ```bash
 claude plugin marketplace add sandeep9889123/pm-skills
 claude plugin install pm-strategy-consulting@pm-skills
 ```
 
-Then run a workflow such as `/pm-strategy-consulting:scope-engagement`, or ask in plain language ("Use the issue-tree-architect skill on this question"). Enabling the plugin also starts the optional `consulting-public-data` MCP connector (Python 3.9+ as `python3`); you can leave its SEC contact option empty if you do not need SEC data.
+Then run a workflow such as `/pm-strategy-consulting:scope-engagement`, or ask in plain language ("Use the issue-tree-architect skill on this question"). The optional `consulting-public-data` connector is added separately with one command; see `connectors/README.md`.
+
+#### If the plugin will not install
+
+- **It is not listed under the marketplace:** select **Check for updates** on the marketplace, then look again.
+- **Upload says plugin.json must be at the zip root:** you uploaded a multi-plugin archive. Use `pm-strategy-consulting.zip` from the release assets.
+- **"Upload failed" with a `.plugin` file:** rename or rebuild it as `.zip`.
+- **Still failing:** note the exact message and the step (add marketplace, add plugin, or upload) and open an issue on the repository.
 
 ### Codex
 
@@ -109,8 +138,8 @@ Slash commands are a Claude Code feature. In other tools, ask the model to follo
 
 ## Connectors
 
-- **`consulting-public-data` MCP server** (`connectors/public_data_mcp.py`): World Bank indicators, IMF World Economic Outlook series, SEC EDGAR filings and XBRL financials. Free, no API keys, Python standard library only. SEC tools need a contact name and email per SEC fair-access policy.
-- **No-MCP playbook** (`connectors/data-source-playbook.md`): direct API patterns for models that can browse.
+- **`consulting-public-data` MCP server** (`connectors/public_data_mcp.py`): World Bank indicators, IMF World Economic Outlook series, SEC EDGAR filings and XBRL financials. Free, no API keys, Python standard library only. It is opt-in: the plugin does not start it, so the plugin installs everywhere. Add it in Claude Code, the desktop app, Codex or Cursor with the steps in `connectors/README.md`. SEC tools need a contact name and email per SEC fair-access policy.
+- **No-MCP playbook** (`connectors/data-source-playbook.md`): direct API patterns for models that can browse, including Claude on the web.
 - **Skill hand-offs** (`references/skill-chain-and-handoffs.md`): claim IDs, states and blockers move between skills without inflation.
 
 Details: [connectors/README.md](connectors/README.md).
@@ -132,7 +161,7 @@ claude plugin update pm-strategy-consulting@pm-skills
 claude plugin list
 ```
 
-Check for version 2.4.0 and 36 skill folders. A marketplace refresh and a plugin update are separate operations. Uploaded skill snapshots do not track later GitHub changes; re-upload the folder to update.
+Check for version 2.4.1 or later and 36 skill folders. A marketplace refresh and a plugin update are separate operations. Uploaded skill snapshots do not track later GitHub changes; re-upload the folder to update.
 
 ## Attribution
 

@@ -212,11 +212,9 @@ class TestPackaging(unittest.TestCase):
         self.assertEqual(data["name"], "pm-strategy-consulting")
         self.assertEqual(data["license"], "MIT")
         self.assertEqual(data["author"]["name"], "Sandeep Kumar M")
-        contributors = [c["name"] for c in data["metadata"]["contributors"]]
-        self.assertTrue(any("Claude" in c for c in contributors))
-        option = data["userConfig"]["sec_contact"]
-        self.assertFalse(option.get("required", False))
-        self.assertEqual(set(option) - {"type", "title", "description", "required", "default"}, set())
+        self.assertIn("Claude (Anthropic) as contributor", data["description"])
+        # claude.ai / desktop / Cowork installability: same field set as the other plugins
+        self.assertEqual(set(data), {"name", "version", "description", "author", "homepage", "license", "keywords"})
 
     def test_codex_manifest(self):
         data = json.loads(read(PLUGIN / ".codex-plugin" / "plugin.json"))
@@ -224,13 +222,16 @@ class TestPackaging(unittest.TestCase):
         self.assertIn("Claude", data["interface"]["developerName"])
         self.assertEqual(data["license"], "MIT")
 
-    def test_mcp_config_points_to_bundled_server(self):
-        data = json.loads(read(PLUGIN / ".mcp.json"))
-        server = data["mcpServers"]["consulting-public-data"]
+    def test_connector_is_opt_in(self):
+        self.assertFalse((PLUGIN / ".mcp.json").exists(), "an auto-loaded .mcp.json must not ship with this plugin")
+        example = json.loads(read(PLUGIN / "connectors" / "mcp-servers.example.json"))
+        server = example["mcpServers"]["consulting-public-data"]
         self.assertEqual(server["command"], "python3")
-        self.assertEqual(server["args"], ["${CLAUDE_PLUGIN_ROOT}/connectors/public_data_mcp.py"])
+        self.assertTrue(server["args"][0].endswith("public_data_mcp.py"))
         self.assertTrue((PLUGIN / "connectors" / "public_data_mcp.py").is_file())
-        self.assertIn("${user_config.sec_contact}", server["env"]["PM_SKILLS_SEC_CONTACT"])
+        guide = read(PLUGIN / "connectors" / "README.md")
+        self.assertIn("claude mcp add", guide)
+        self.assertNotIn("user_config", guide)
 
     def test_supporting_files_exist(self):
         for rel in (
@@ -238,6 +239,7 @@ class TestPackaging(unittest.TestCase):
             "references/skill-chain-and-handoffs.md",
             "connectors/README.md",
             "connectors/data-source-playbook.md",
+            "connectors/mcp-servers.example.json",
             "prompts/consulting-master.md",
             "README.md",
         ):

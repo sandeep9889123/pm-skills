@@ -381,7 +381,8 @@ Release 2.3.0 adds three evaluation skills to pm-prototype-os and expands applic
 
 Plugin `pm-strategy-consulting`: 36 skills, 7 workflows and an optional MCP connector.
 
-- **Claude Code/Cowork:** install `pm-strategy-consulting` and use `/pm-strategy-consulting:scope-engagement` (or any of the seven workflows), or ask for a skill by name. The `consulting-public-data` MCP server starts with the plugin if `python3` (3.9+) is available.
+- **Claude on the web, desktop app and Cowork:** in **Customize > Plugins**, add the `sandeep9889123/pm-skills` marketplace (or select **Check for updates** if it is already added) and add `pm-strategy-consulting`; or upload `pm-strategy-consulting.zip` from the latest release assets. Do not upload GitHub's whole-repository ZIP.
+- **Claude Code:** install `pm-strategy-consulting` and use `/pm-strategy-consulting:scope-engagement` (or any of the seven workflows), or ask for a skill by name. Add the optional `consulting-public-data` MCP server with the one-line `claude mcp add` command in `pm-strategy-consulting/connectors/README.md`.
 - **Codex:** install from the Codex marketplace and run workflows in plain language ("follow pm-strategy-consulting/commands/strategy-sprint.md"). Add the MCP server through `~/.codex/config.toml` as described in `pm-strategy-consulting/connectors/README.md`.
 - **ChatGPT:** upload an individual skill folder, or connect GitHub and ask: "Read pm-strategy-consulting/prompts/consulting-master.md from sandeep9889123/pm-skills and follow it." Use `pm-strategy-consulting/connectors/data-source-playbook.md` with browsing for public data.
 - **Other LLMs:** attach `prompts/consulting-master.md`, `references/consulting-reliability-contract.md` and the needed `SKILL.md` files.

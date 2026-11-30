@@ -278,4 +278,15 @@ Mandatory rules:
 - Inherited P0 blockers survive storylines, decks, memos and steering packs.
 - Twelve wrapper skills name their delegate skill in a sibling plugin by repository path and contain a condensed fallback method; commands reference only intra-plugin skills.
 
-The optional connector `pm-strategy-consulting/connectors/public_data_mcp.py` is a standard-library MCP server for World Bank, IMF and SEC EDGAR data, declared in the plugin's `.mcp.json`. Tool failures return "coverage incomplete / UNKNOWN"; never substitute remembered numbers. Offline tests: `tests/test_strategy_consulting_connector.py`; contract tests: `tests/test_strategy_consulting_contracts.py`.
+The optional connector `pm-strategy-consulting/connectors/public_data_mcp.py` is a standard-library MCP server for World Bank, IMF and SEC EDGAR data. It is opt-in (users add it with `claude mcp add` or their client's MCP settings); the plugin ships no `.mcp.json`, so it installs on claude.ai, the desktop app and Cowork. Tool failures return "coverage incomplete / UNKNOWN"; never substitute remembered numbers. Offline tests: `tests/test_strategy_consulting_connector.py`; contract tests: `tests/test_strategy_consulting_contracts.py`.
+
+## Installability on claude.ai, the desktop app and Cowork, v2.4.1
+
+Plugins added through Customize > Plugins are saved to the user's claude.ai account and must install there, not only in Claude Code. Keep every plugin in the shape proven to install:
+
+- `.claude-plugin/plugin.json` uses only `name`, `version`, `description`, `author`, `homepage`, `license` and `keywords`. Put credits in the README and CHANGELOG, not in extra manifest fields.
+- No top-level `bin/` directory (claude.ai and Cowork refuse the whole plugin).
+- No auto-loaded `.mcp.json` and no `userConfig`; ship MCP servers as opt-in connectors with documented install commands.
+- Release assets include one upload-ready zip per plugin, built by `scripts/build_plugin_zips.py` (one `.claude-plugin/plugin.json` per archive, inside a single top-level folder). Never point users at GitHub's whole-repository ZIP for upload.
+- `tests/test_plugin_installability.py` enforces these rules for all plugins.
+
